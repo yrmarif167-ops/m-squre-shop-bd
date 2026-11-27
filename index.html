@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>M SQURE SHOP | Bangladesh</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#101010;color:#fff}
+header{background:#080808;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #44351b;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:900;color:#e6bd62}
+.logo span{color:white}
+nav{display:flex;gap:18px}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0}
+.gold{background:linear-gradient(120deg,#b88732,#ffe39a,#c08b31);color:#111;font-weight:bold;padding:12px 20px;border-radius:6px}
+.hero{padding:65px 7%;background:linear-gradient(90deg,#080808,#252018);text-align:center}
+.hero small{color:#e6bd62;letter-spacing:3px}
+.hero h1{font-size:clamp(36px,8vw,65px);margin:15px 0}
+.hero h1 span{color:#e6bd62}
+.hero p{color:#ccc;margin-bottom:25px}
+.section{padding:40px 5%}
+.section h2{font-size:26px;margin-bottom:20px}
+.section h2 span{color:#e6bd62}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{background:#292929;color:#fff;border:1px solid #554526;padding:10px 17px;border-radius:30px}
+.categories button.active{background:#d5aa52;color:#111}
+.search{width:100%;padding:14px;border-radius:7px;border:1px solid #65512b;background:#202020;color:white;margin-bottom:22px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:#1c1c1c;border:1px solid #40341e;border-radius:10px;overflow:hidden}
+.product img{width:100%;height:190px;object-fit:cover;background:#333}
+.product-info{padding:14px}
+.product h3{font-size:16px;margin-bottom:10px}
+.price{color:#eac46c;font-size:19px;font-weight:bold;margin-bottom:12px}
+.product button{width:100%}
+.about{background:#1b1b1b;text-align:center;padding:40px 8%;line-height:1.8}
+.about h2{color:#e6bd62;margin-bottom:10px}
+.contact{text-align:center;padding:40px 5%}
+.contact p{color:#ccc;margin:12px}
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.socials a{display:inline-block;text-decoration:none;color:#e6bd62;border:1px solid #b58a3a;padding:12px 20px;border-radius:7px;font-weight:bold}
+.socials a:hover{background:#d5aa52;color:#111}
+footer{background:#080808;text-align:center;padding:25px;color:#aaa;font-size:13px;line-height:2}
+footer strong{color:#e6bd62}
+footer a{color:#e6bd62;text-decoration:none;margin:0 8px}
+.cart-panel{position:fixed;inset:0;background:#000b;z-index:20;display:none;justify-content:flex-end}
+.cart-panel.open{display:flex}
+.cart{background:#191919;width:min(420px,100%);height:100%;padding:22px;overflow:auto}
+.cart-head{display:flex;justify-content:space-between;margin-bottom:25px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #444}
+.cart-item button{background:#333;color:white;padding:5px 9px}
+.total{font-size:21px;color:#e6bd62;margin:25px 0}
+.empty{text-align:center;color:#aaa;padding:30px}
+@media(max-width:700px){
+ nav{gap:9px}nav a{font-size:12px}
+ .products{grid-template-columns:repeat(2,1fr);gap:10px}
+ .product img{height:140px}
+ .product-info{padding:10px}
+ .product h3{font-size:14px}
+ .logo{font-size:19px}
+}
+@media(max-width:380px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">M <span>SQURE</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <button class="gold" onclick="openCart()">Cart (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero" id="home">
+ <small>WELCOME TO BANGLADESH'S ONLINE SHOP</small>
+ <h1>M SQURE <span>SHOP</span></h1>
+ <p>Shop Smart • Live Better</p>
+ <a href="#shop"><button class="gold">EXPLORE PRODUCTS</button></a>
+</section>
+
+<section class="section" id="shop">
+ <h2>Our <span>Products</span></h2>
+ <div class="categories">
+  <button class="active" onclick="filter('All',this)">All</button>
+  <button onclick="filter('Gadgets',this)">Gadgets</button>
+  <button onclick="filter('Fashion',this)">Fashion</button>
+  <button onclick="filter('Accessories',this)">Accessories</button>
+ </div>
+ <input class="search" id="search" placeholder="Search your products..." oninput="render()">
+ <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+ <h2>About M SQURE SHOP</h2>
+ <p>Welcome to M SQURE SHOP. Your online shopping destination in Bangladesh. We aim to make shopping easy with quality products, attractive prices and convenient ordering.</p>
+ <p>Quality • Trust • Customer Satisfaction</p>
+</section>
+
+<section class="contact" id="contact">
+ <h2>Connect With <span style="color:#e6bd62">Us</span></h2>
+ <p>Follow our social media pages for new products and offers.</p>
+
+ <div class="socials">
+  <a href="https://www.facebook.com/share/1HmoVav4yd/" target="_blank" rel="noopener">Facebook Page</a>
+  <a href="https://www.tiktok.com/@m_squre_shop_bd" target="_blank" rel="noopener">TikTok Profile</a>
+ </div>
+
+ <p>For orders and inquiries:</p>
+ <button class="gold" onclick="contactWhatsApp()">WhatsApp Us</button>
+</section>
+
+<footer>
+ <strong>M SQURE SHOP</strong><br>
+ Shop Smart • Live Better 🇧🇩<br>
+ Nationwide Delivery in Bangladesh<br>
+ <a href="https://www.facebook.com/share/1HmoVav4yd/" target="_blank" rel="noopener">Facebook</a>
+ |
+ <a href="https://www.tiktok.com/@m_squre_shop_bd" target="_blank" rel="noopener">TikTok</a>
+ <br>
+ WhatsApp: 01918548788<br>
+ © 2026 M SQURE SHOP. All Rights Reserved.
+</footer>
+
+<div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()">
+ <div class="cart">
+  <div class="cart-head">
+   <h2>Your Cart</h2>
+   <button onclick="closeCart()" style="background:none;color:white;font-size:25px">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total">Total: ৳<span id="total">0</span></div>
+  <button class="gold" style="width:100%" onclick="checkout()">ORDER VIA WHATSAPP</button>
+ </div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "8801918548788";
+
+const productsData = [
+ {id:1,name:"Premium Wireless Headphones",price:1250,category:"Gadgets",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+ {id:2,name:"Smart Watch",price:1650,category:"Gadgets",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+ {id:3,name:"Stylish Backpack",price:950,category:"Fashion",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
+ {id:4,name:"Premium Sunglasses",price:650,category:"Accessories",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"},
+ {id:5,name:"Wireless Earbuds",price:1150,category:"Gadgets",image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600"},
+ {id:6,name:"Classic Wrist Watch",price:1850,category:"Accessories",image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600"}
+];
+
+let selectedCategory="All";
+let cart=JSON.parse(localStorage.getItem("msquareCart")||"[]");
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const items=productsData.filter(p=>
+ (selectedCategory==="All"||p.category===selectedCategory)&&
+ p.name.toLowerCase().includes(q)
+ );
+ document.getElementById("products").innerHTML=items.length?items.map(p=>`
+ <div class="product">
+  <img src="${p.image}" alt="${p.name}" loading="lazy">
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <div class="price">৳${p.price.toLocaleString("en-BD")}</div>
+   <button class="gold" onclick="addToCart(${p.id})">ADD TO CART</button>
+  </div>
+ </div>`).join(""):'<p>No products found.</p>';
+}
+
+function filter(category,btn){
+ selectedCategory=category;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
+}
+
+function saveCart(){
+ localStorage.setItem("msquareCart",JSON.stringify(cart));
+ updateCart();
+}
+
+function addToCart(id){
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({id,qty:1});
+ saveCart();
+ alert("Product added to cart!");
+}
+
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{
+ const p=productsData.find(y=>y.id===x.id);
+ return `<div class="cart-item">
+ <div>${p.name}<br>৳${p.price} × ${x.qty}</div>
+ <div><button onclick="changeQty(${p.id},-1)">−</button>
+ <button onclick="changeQty(${p.id},1)">+</button></div>
+ </div>`;
+ }).join(""):'<div class="empty">Your cart is empty.</div>';
+ const total=cart.reduce((s,x)=>s+productsData.find(p=>p.id===x.id).price*x.qty,0);
+ document.getElementById("total").textContent=total.toLocaleString("en-BD");
+}
+
+function changeQty(id,n){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=n;
+ cart=cart.filter(x=>x.qty>0);
+ saveCart();
+}
+
+function openCart(){document.getElementById("cartPanel").classList.add("open")}
+function closeCart(){document.getElementById("cartPanel").classList.remove("open")}
+
+function sendWhatsApp(message){
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function checkout(){
+ if(!cart.length){alert("Your cart is empty!");return}
+ let message="Hello M SQURE SHOP! I want to order:\n";
+ cart.forEach(x=>{
+ const p=productsData.find(y=>y.id===x.id);
+ message+=p.name+" x "+x.qty+" = Tk "+(p.price*x.qty)+"\n";
+ });
+ message+="Total: Tk "+cart.reduce((s,x)=>s+productsData.find(p=>p.id===x.id).price*x.qty,0);
+ message+="\nPlease contact me for delivery details.";
+ sendWhatsApp(message);
+}
+
+function contactWhatsApp(){
+ sendWhatsApp("Hello M SQURE SHOP! I want to know more about your products.");
+}
+
+render();
+updateCart();
+</script>
+</body>
+</html>
